@@ -29,6 +29,8 @@ interface StudioState {
   onEdgesChange: (changes: EdgeChange[]) => void
   onConnect: (connection: Connection) => void
   setSelected: (id: string | null) => void
+  setNodes: (nodes: CanvasNode[]) => void
+  setEdges: (edges: Edge[]) => void
   updateNodeStatus: (id: string, status: NodeStatus, output?: Record<string, unknown>) => void
   updateNodeError: (id: string, error: { code: string; message: string }) => void
   updateNodeConfig: (id: string, config: Record<string, unknown>) => void
@@ -48,6 +50,9 @@ export const useStudio = create<StudioState>((set, get) => ({
   onConnect: (connection) => set({ edges: addEdge(connection, get().edges) }),
 
   setSelected: (id) => set({ selectedNodeId: id }),
+
+  setNodes: (nodes) => set({ nodes, selectedNodeId: null }),
+  setEdges: (edges) => set({ edges }),
 
   updateNodeStatus: (id, status, output) =>
     set({

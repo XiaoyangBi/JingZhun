@@ -16,11 +16,13 @@ import {
   type Node,
   type Edge,
 } from '@xyflow/react'
-import { Play, RotateCcw, Save, ImageIcon } from 'lucide-react'
+import { Play, RotateCcw, ImageIcon } from 'lucide-react'
 import { getDefinition, getNodeTypes } from '@/features/nodes/registry'
 import { useStudio, type CanvasNode } from '@/lib/store'
 import { TEMPLATES } from '@/lib/initial-graph'
 import { ConfigDrawer } from './config-drawer'
+import { UserMenu } from './user-menu'
+import { MyTemplatesMenu, SaveTemplateButton } from './my-templates'
 import { runWorkflow } from '@/lib/runner'
 
 const nodeTypes = getNodeTypes()
@@ -178,14 +180,8 @@ function StudioInner() {
             <RotateCcw className="h-3.5 w-3.5" />
             重置
           </button>
-          <button
-            disabled
-            className="flex items-center gap-1.5 rounded-md border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-400"
-            title="保存模板（待实现）"
-          >
-            <Save className="h-3.5 w-3.5" />
-            保存模板
-          </button>
+          <SaveTemplateButton />
+          <MyTemplatesMenu />
           <button
             onClick={handleRun}
             className="flex items-center gap-1.5 rounded-md bg-orange-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-600"
@@ -193,6 +189,9 @@ function StudioInner() {
             <Play className="h-3.5 w-3.5" />
             运行
           </button>
+          <div className="ml-1 border-l border-stone-200 pl-2">
+            <UserMenu />
+          </div>
         </div>
       </header>
 
