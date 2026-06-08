@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build
+.next/
+dist/
+build/
+out/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Cache
+.cache/
+.turbo/
+.vercel/
+*.tsbuildinfo
+
+# Test
+coverage/
+.nyc_output/
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# Research repos (clone 来的参考项目，不需要进 git)
+research/
+
+# AI 测试产物
+cat-aj.png
+
+# 运行时产生的临时文件
+apps/web/public/generated/
+apps/web/public/uploads/
+
+# pnpm
+.pnpm-debug.log*
