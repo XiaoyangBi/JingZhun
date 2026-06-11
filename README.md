@@ -130,7 +130,7 @@ features/nodes/<kind>/
 - pnpm ≥ 9
 - 百炼 CLI（`npm install -g bailian-cli`，见 https://bailian.aliyun.com/cli）
 - 百炼 API Key（DASHSCOPE_API_KEY）
-- Supabase 项目（用于登录 + 模板持久化）
+- Supabase 项目（**可选**：用于登录 + 模板持久化，不配置就走 Demo 模式）
 
 ### 安装
 

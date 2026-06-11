@@ -4,10 +4,12 @@
  */
 import { NextResponse, type NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
+import { isSupabaseEnabled } from '@/lib/supabase/is-enabled'
 
 export const runtime = 'nodejs'
 
 export async function POST(req: NextRequest) {
+  if (!isSupabaseEnabled()) return NextResponse.json({ ok: true, demo: true })
   const res = NextResponse.json({ ok: true })
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

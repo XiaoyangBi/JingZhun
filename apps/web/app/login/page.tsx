@@ -5,10 +5,11 @@
  */
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useState, useEffect, type FormEvent } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Cat, Loader2, LogIn, UserPlus } from 'lucide-react'
+import { Cat, Loader2, LogIn, UserPlus, AlertTriangle } from 'lucide-react'
 import { getSupabaseClient } from '@/lib/supabase/client'
+import { isSupabaseEnabled } from '@/lib/supabase/is-enabled'
 
 type Mode = 'login' | 'signup'
 
@@ -16,6 +17,7 @@ export default function LoginPage() {
   const router = useRouter()
   const params = useSearchParams()
   const next = params.get('next') ?? '/'
+  const enabled = isSupabaseEnabled()
 
   const [mode, setMode] = useState<Mode>('login')
   const [email, setEmail] = useState('')
@@ -23,6 +25,24 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null)
   const [info, setInfo] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+
+  // Demo 模式：直接跳转主画布
+  useEffect(() => {
+    if (!enabled) {
+      router.replace(next)
+    }
+  }, [enabled, next, router])
+
+  if (!enabled) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-orange-50 via-white to-stone-50 p-6">
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
+          <AlertTriangle className="mx-auto mb-2 h-5 w-5" />
+          Demo 模式启用中，正在跳转主画布…
+        </div>
+      </main>
+    )
+  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()

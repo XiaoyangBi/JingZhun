@@ -8,9 +8,10 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Library, Save, Trash2, Loader2, ChevronDown, Plus } from 'lucide-react'
+import { Library, Save, Trash2, Loader2, ChevronDown, Plus, Cloud } from 'lucide-react'
 import { useStudio } from '@/lib/store'
 import { cn } from '@/lib/utils'
+import { isSupabaseEnabled } from '@/lib/supabase/is-enabled'
 import { SaveTemplateDialog } from './save-template-dialog'
 
 interface SavedTemplate {
@@ -28,6 +29,7 @@ export function MyTemplatesMenu() {
   const [showSave, setShowSave] = useState(false)
   const [activeId, setActiveId] = useState<string | null>(null)
   const { setNodes, setEdges, setSelected } = useStudio()
+  const enabled = isSupabaseEnabled()
 
   async function refresh() {
     setLoading(true)
@@ -72,11 +74,17 @@ export function MyTemplatesMenu() {
     <div className="relative">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 rounded-md border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50"
+        disabled={!enabled}
+        title={enabled ? '我的模板' : '未配置 Supabase，云端模板已禁用'}
+        className={cn(
+          'flex items-center gap-1.5 rounded-md border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium hover:bg-stone-50',
+          enabled ? 'text-stone-700' : 'cursor-not-allowed text-stone-300',
+        )}
       >
         <Library className="h-3.5 w-3.5" />
         我的模板
-        <ChevronDown className={cn('h-3 w-3 transition', open && 'rotate-180')} />
+        {!enabled && <Cloud className="h-3 w-3 opacity-40" />}
+        {enabled && <ChevronDown className={cn('h-3 w-3 transition', open && 'rotate-180')} />}
       </button>
 
       {open && (
@@ -159,24 +167,31 @@ export function MyTemplatesMenu() {
 
 export function SaveTemplateButton() {
   const [show, setShow] = useState(false)
+  const enabled = isSupabaseEnabled()
 
   return (
     <>
       <button
         onClick={() => setShow(true)}
-        className="flex items-center gap-1.5 rounded-md border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50"
+        disabled={!enabled}
+        title={enabled ? '保存当前画布为模板' : '未配置 Supabase，云端保存已禁用'}
+        className={cn(
+          'flex items-center gap-1.5 rounded-md border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium',
+          enabled ? 'text-stone-700 hover:bg-stone-50' : 'cursor-not-allowed text-stone-300',
+        )}
       >
         <Save className="h-3.5 w-3.5" />
         保存模板
       </button>
-      <SaveTemplateDialog
-        open={show}
-        onClose={() => setShow(false)}
-        onSaved={() => {
-          // 通知 MyTemplatesMenu 刷新
-          window.dispatchEvent(new CustomEvent('template-saved'))
-        }}
-      />
+      {enabled && (
+        <SaveTemplateDialog
+          open={show}
+          onClose={() => setShow(false)}
+          onSaved={() => {
+            window.dispatchEvent(new CustomEvent('template-saved'))
+          }}
+        />
+      )}
     </>
   )
 }

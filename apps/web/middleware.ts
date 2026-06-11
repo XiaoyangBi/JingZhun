@@ -6,11 +6,17 @@
  */
 import { NextResponse, type NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
+import { isSupabaseEnabled } from './lib/supabase/is-enabled'
 
 const PUBLIC_PATHS = ['/login', '/api/auth']
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl
+
+  // Supabase 未配置：全部放行（Demo 模式 / 离线开箱即用）
+  if (!isSupabaseEnabled()) {
+    return NextResponse.next()
+  }
 
   // 静态/Next 内部资源直接放行
   if (

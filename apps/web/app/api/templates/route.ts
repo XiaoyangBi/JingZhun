@@ -5,10 +5,14 @@
  */
 import { NextResponse, type NextRequest } from 'next/server'
 import { getSupabaseServer } from '@/lib/supabase/server'
+import { isSupabaseEnabled } from '@/lib/supabase/is-enabled'
 
 export const runtime = 'nodejs'
 
 export async function GET() {
+  if (!isSupabaseEnabled()) {
+    return NextResponse.json({ templates: [], demo: true })
+  }
   const supabase = await getSupabaseServer()
   const {
     data: { user },
@@ -31,6 +35,12 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  if (!isSupabaseEnabled()) {
+    return NextResponse.json(
+      { error: 'Supabase 未配置，无法保存到云端。请配置 NEXT_PUBLIC_SUPABASE_URL 与 _ANON_KEY' },
+      { status: 503 },
+    )
+  }
   const supabase = await getSupabaseServer()
   const {
     data: { user },

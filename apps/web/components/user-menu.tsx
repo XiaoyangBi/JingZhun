@@ -6,22 +6,40 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { LogOut, Loader2 } from 'lucide-react'
+import { LogOut, Loader2, UserCircle2 } from 'lucide-react'
 import { getSupabaseClient } from '@/lib/supabase/client'
+import { isSupabaseEnabled } from '@/lib/supabase/is-enabled'
 
 export function UserMenu() {
   const router = useRouter()
   const [email, setEmail] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
+  // Demo 模式（Supabase 未配置）
+  const demoMode = !isSupabaseEnabled()
+
   useEffect(() => {
+    if (demoMode) return
     const supabase = getSupabaseClient()
     supabase.auth.getUser().then(({ data }) => setEmail(data.user?.email ?? null))
     const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
       setEmail(session?.user?.email ?? null)
     })
     return () => sub.subscription.unsubscribe()
-  }, [])
+  }, [demoMode])
+
+  // Demo 模式提示
+  if (demoMode) {
+    return (
+      <div
+        className="flex items-center gap-1.5 rounded-md bg-stone-50 px-2 py-1 text-[11px] text-stone-500"
+        title="未配置 NEXT_PUBLIC_SUPABASE_URL / _ANON_KEY，登录与云端模板已禁用"
+      >
+        <UserCircle2 className="h-3.5 w-3.5" />
+        访客模式
+      </div>
+    )
+  }
 
   if (!email) return null
 

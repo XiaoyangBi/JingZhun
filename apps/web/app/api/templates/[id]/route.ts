@@ -5,6 +5,7 @@
  */
 import { NextResponse, type NextRequest } from 'next/server'
 import { getSupabaseServer } from '@/lib/supabase/server'
+import { isSupabaseEnabled } from '@/lib/supabase/is-enabled'
 
 export const runtime = 'nodejs'
 
@@ -12,7 +13,13 @@ interface Ctx {
   params: Promise<{ id: string }>
 }
 
+const NOT_CONFIGURED = NextResponse.json(
+  { error: 'Supabase 未配置（Demo 模式）' },
+  { status: 503 },
+)
+
 export async function GET(_req: NextRequest, { params }: Ctx) {
+  if (!isSupabaseEnabled()) return NOT_CONFIGURED
   const { id } = await params
   const supabase = await getSupabaseServer()
   const {
@@ -32,6 +39,7 @@ export async function GET(_req: NextRequest, { params }: Ctx) {
 }
 
 export async function PATCH(req: NextRequest, { params }: Ctx) {
+  if (!isSupabaseEnabled()) return NOT_CONFIGURED
   const { id } = await params
   const supabase = await getSupabaseServer()
   const {
@@ -68,6 +76,7 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
 }
 
 export async function DELETE(_req: NextRequest, { params }: Ctx) {
+  if (!isSupabaseEnabled()) return NOT_CONFIGURED
   const { id } = await params
   const supabase = await getSupabaseServer()
   const {
