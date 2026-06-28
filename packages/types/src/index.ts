@@ -378,3 +378,125 @@ export interface XHSImagesOutput {
   images: { url: string; prompt: string; pageIndex?: number }[]
   generatedAt: string
 }
+
+// ============================================================
+// 镜准 / Visual QC
+// ============================================================
+
+export type VisualQcAssetType = 'image' | 'video'
+
+export type VisualQcPlatformType =
+  | 'taobao'
+  | 'tmall'
+  | 'jd'
+  | 'douyin'
+  | 'xiaohongshu'
+  | 'pdd'
+
+export interface VisualQcAsset {
+  type: VisualQcAssetType
+  url: string
+  path: string
+  name: string
+  mimeType: string
+  size: number
+  width?: number
+  height?: number
+  duration?: number
+}
+
+export interface VisualQcInput {
+  title: string
+  category: string
+  highlights: string[]
+  audience?: string
+  platform: VisualQcPlatformType
+  priceBand?: string
+  notes?: string
+  asset: VisualQcAsset
+  coverAsset?: VisualQcAsset
+}
+
+export interface VisualQcParseDraft {
+  title: string
+  category: string
+  highlights: string[]
+  audience?: string
+  priceBand?: string
+  notes?: string
+  visualObservation?: string
+}
+
+export interface VisualQcExampleCase {
+  id: string
+  name: string
+  category: string
+  priceBand: string
+  audience: string
+  platform: VisualQcPlatformType
+  highlights: string[]
+  notes: string
+  imageHint: string
+  assetBasename: string
+  createdAt?: string
+}
+
+export interface VisualQcFinding {
+  title: string
+  severity: 'low' | 'medium' | 'high'
+  evidence: string[]
+  whyItMatters: string
+  action: string
+}
+
+export type VisualQcDecision = 'pass' | 'optimize' | 'rebuild'
+
+export interface VisualQcRemakeStrategy {
+  headlineDirection: string
+  firstScreenPlan: string[]
+  subtitlePlan: string[]
+  platformTone: string
+  shotPlan: string[]
+  copyFocus: string[]
+}
+
+export interface VisualQcReport {
+  overallScore: number
+  decision: VisualQcDecision
+  summary: string
+  visualObservation: string
+  strongestAssetSignal: string
+  topFindings: VisualQcFinding[]
+  quickWins: string[]
+  remakeStrategy: VisualQcRemakeStrategy
+}
+
+export interface VisualQcStoryboardItem {
+  scene: string
+  duration: string
+  visual: string
+  subtitle: string
+}
+
+export interface VisualQcRemakeResult {
+  imageUrl?: string
+  firstFrameUrl?: string
+  script: string
+  subtitleDraft: string[]
+  storyboard: VisualQcStoryboardItem[]
+  fallbackPackage: string[]
+  prompt: string
+}
+
+export type VisualQcTaskStatus = 'draft' | 'analyzed' | 'remade' | 'error'
+
+export interface VisualQcTask {
+  id: string
+  userId: string
+  input: VisualQcInput
+  status: VisualQcTaskStatus
+  createdAt: string
+  updatedAt: string
+  report?: VisualQcReport
+  result?: VisualQcRemakeResult
+}

@@ -49,6 +49,16 @@ cat-aj.png
 # 运行时产生的临时文件
 apps/web/public/generated/
 apps/web/public/uploads/
+apps/web/.data/
+apps/visual-qc/.next/
+apps/visual-qc/node_modules/
+apps/visual-qc/.data/
+apps/visual-qc/public/generated/
+apps/visual-qc/public/uploads/
+apps/visual-qc/public/examples/visual-qc/tb_image_share_*.png
+apps/visual-qc/tsconfig.tsbuildinfo
+apps/visual-qc.zip
+.dbg/
 
 # pnpm
 .pnpm-debug.log*
