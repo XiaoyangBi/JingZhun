@@ -1,5 +1,5 @@
 /**
- * Maidan-Studio 共享类型定义
+ * JingZhun 共享类型定义
  * 前后端都依赖此包
  */
 
@@ -439,6 +439,7 @@ export interface VisualQcExampleCase {
   imageHint: string
   assetBasename: string
   createdAt?: string
+  updatedAt?: string
 }
 
 export interface VisualQcFinding {

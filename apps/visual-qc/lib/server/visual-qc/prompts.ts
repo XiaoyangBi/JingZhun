@@ -1,4 +1,4 @@
-import type { VisualQcInput, VisualQcReport } from '@maidan/types'
+import type { VisualQcInput, VisualQcReport } from '@jingzhun/types'
 
 function describeAsset(input: VisualQcInput) {
   const { asset, coverAsset } = input

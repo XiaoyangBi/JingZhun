@@ -1,18 +1,16 @@
 {
-  "name": "maidan-studio",
+  "name": "jingzhun",
   "version": "0.1.0",
   "private": true,
-  "description": "节点式 AI 工作流编辑器 - 麦当 AI 自媒体助手",
+  "description": "镜准 - 电商视觉运营 Copilot",
   "packageManager": "pnpm@9.15.0",
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "pnpm -r --parallel --filter './apps/*' dev",
-    "dev:web": "pnpm --filter @maidan/web dev",
-    "dev:api": "pnpm --filter @maidan/api dev",
-    "build": "pnpm -r --filter './apps/*' build",
-    "lint": "pnpm -r lint",
+    "dev": "pnpm --filter @jingzhun/visual-qc dev",
+    "build": "pnpm --filter @jingzhun/visual-qc build",
+    "lint": "pnpm --filter @jingzhun/visual-qc lint",
     "typecheck": "pnpm -r typecheck",
     "clean": "pnpm -r exec rm -rf node_modules .next dist"
   },

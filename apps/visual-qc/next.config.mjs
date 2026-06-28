@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  transpilePackages: ['@maidan/types'],
+  transpilePackages: ['@jingzhun/types'],
   experimental: {
     optimizePackageImports: ['@xyflow/react', 'lucide-react'],
   },

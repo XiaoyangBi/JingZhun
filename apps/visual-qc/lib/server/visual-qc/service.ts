@@ -1,6 +1,6 @@
 import 'server-only'
 
-import type { VisualQcAsset, VisualQcInput, VisualQcParseDraft, VisualQcRemakeResult, VisualQcReport, VisualQcTask } from '@maidan/types'
+import type { VisualQcAsset, VisualQcInput, VisualQcParseDraft, VisualQcRemakeResult, VisualQcReport, VisualQcTask } from '@jingzhun/types'
 import { blChatJSON, blImageEdit, blVisionDescribe } from '@/lib/server/bl'
 import { buildAnalyzePrompt, buildParseDraftPrompt, buildParseVisionPrompt, buildRemakePrompt, buildVisionDescribePrompt } from './prompts'
 import { createFallbackRemake, createFallbackReport } from './fallback'

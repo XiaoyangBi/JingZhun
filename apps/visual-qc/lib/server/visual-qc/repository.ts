@@ -2,7 +2,7 @@ import 'server-only'
 
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import type { VisualQcReport, VisualQcRemakeResult, VisualQcTask, VisualQcTaskStatus } from '@maidan/types'
+import type { VisualQcReport, VisualQcRemakeResult, VisualQcTask, VisualQcTaskStatus } from '@jingzhun/types'
 import { nowIso } from './utils'
 
 const DATA_DIR = resolve(process.cwd(), '.data')

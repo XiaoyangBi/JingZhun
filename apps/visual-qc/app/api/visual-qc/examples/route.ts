@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import type { VisualQcAsset, VisualQcPlatformType } from '@maidan/types'
+import type { VisualQcAsset, VisualQcPlatformType } from '@jingzhun/types'
 import { listSavedVisualQcExamples, saveVisualQcExample } from '@/lib/server/visual-qc/example-repository'
 
 export const runtime = 'nodejs'

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import type { VisualQcInput, VisualQcTask } from '@maidan/types'
+import type { VisualQcInput, VisualQcTask } from '@jingzhun/types'
 import { analyzeVisualQc } from '@/lib/server/visual-qc/service'
 import { createVisualQcTask, saveTaskAnalysis } from '@/lib/server/visual-qc/repository'
 import { getVisualQcUserId } from '@/lib/server/visual-qc/auth'

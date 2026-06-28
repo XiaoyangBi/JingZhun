@@ -7,7 +7,7 @@
 
 import { useState, useEffect, type FormEvent } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Cat, Loader2, LogIn, UserPlus, AlertTriangle } from 'lucide-react'
+import { Sparkles, Loader2, LogIn, UserPlus, AlertTriangle } from 'lucide-react'
 import { getSupabaseClient } from '@/lib/supabase/client'
 import { isSupabaseEnabled } from '@/lib/supabase/is-enabled'
 
@@ -77,12 +77,12 @@ export default function LoginPage() {
     <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-orange-50 via-white to-stone-50 p-6">
       <div className="w-full max-w-sm rounded-2xl border border-stone-200 bg-white p-7 shadow-xl">
         <div className="mb-5 flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-100">
-            <Cat className="h-5 w-5 text-orange-600" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-100">
+            <Sparkles className="h-5 w-5 text-cyan-700" />
           </span>
           <div>
-            <h1 className="text-base font-semibold text-stone-800">Maidan-Studio</h1>
-            <p className="text-[11px] text-stone-500">麦当 AI 自媒体助手</p>
+            <h1 className="text-base font-semibold text-stone-800">镜准</h1>
+            <p className="text-[11px] text-stone-500">JINGZHUN · 电商视觉运营 Copilot</p>
           </div>
         </div>
 
@@ -90,7 +90,7 @@ export default function LoginPage() {
           {mode === 'login' ? '登录' : '注册'}
         </h2>
         <p className="mb-5 text-xs text-stone-500">
-          {mode === 'login' ? '欢迎回来，麦当大王' : '一起把 AI 用到极致'}
+          {mode === 'login' ? '欢迎回来' : '开始配置你的镜准工作台'}
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-3">

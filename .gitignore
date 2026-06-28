@@ -47,9 +47,6 @@ research/
 cat-aj.png
 
 # 运行时产生的临时文件
-apps/web/public/generated/
-apps/web/public/uploads/
-apps/web/.data/
 apps/visual-qc/.next/
 apps/visual-qc/node_modules/
 apps/visual-qc/.data/

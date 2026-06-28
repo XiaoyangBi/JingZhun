@@ -9,7 +9,7 @@ import type {
   VisualQcRemakeResult,
   VisualQcReport,
   VisualQcStoryboardItem,
-} from '@maidan/types'
+} from '@jingzhun/types'
 import { clamp, escapeXml, makeFileSafe } from './utils'
 
 const GENERATED_DIR = resolve(process.cwd(), 'public', 'generated', 'visual-qc')

@@ -53,11 +53,11 @@
 ```text
 .
 ├── apps/
-│   ├── visual-qc/          镜准主应用
-│   └── web/                原有工作区，当前仓库中保留
+│   └── visual-qc/          镜准主应用
 ├── packages/
 │   └── types/              共享类型定义，含 Visual QC schema
-├── supabase/               数据库相关脚本与配置
+├── .env.example
+├── tsconfig.base.json
 └── README.md
 ```
 
@@ -109,7 +109,7 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 ### 启动镜准
 
 ```bash
-pnpm --filter @maidan/visual-qc dev
+pnpm --filter @jingzhun/visual-qc dev
 ```
 
 默认访问：
@@ -120,10 +120,10 @@ pnpm --filter @maidan/visual-qc dev
 
 ```bash
 # 仅检查镜准应用
-pnpm --filter @maidan/visual-qc typecheck
+pnpm --filter @jingzhun/visual-qc typecheck
 
 # 构建镜准应用
-pnpm --filter @maidan/visual-qc build
+pnpm --filter @jingzhun/visual-qc build
 
 # 根目录工作区类型检查
 pnpm typecheck

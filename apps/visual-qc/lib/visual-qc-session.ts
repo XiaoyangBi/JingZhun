@@ -1,6 +1,6 @@
 'use client'
 
-import type { VisualQcAsset, VisualQcPlatformType, VisualQcTask } from '@maidan/types'
+import type { VisualQcAsset, VisualQcPlatformType, VisualQcTask } from '@jingzhun/types'
 
 const STORAGE_KEY = 'visual-qc-wizard-session'
 

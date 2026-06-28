@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import type { VisualQcTask } from '@maidan/types'
+import type { VisualQcTask } from '@jingzhun/types'
 import { CalendarClock, ChevronRight, History, Layers3 } from 'lucide-react'
 
 function statusLabel(status: VisualQcTask['status']) {

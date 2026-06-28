@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import type { VisualQcFinding, VisualQcReport, VisualQcTask } from '@maidan/types'
+import type { VisualQcFinding, VisualQcReport, VisualQcTask } from '@jingzhun/types'
 import { AlertTriangle, Loader2, Radar, Sparkles } from 'lucide-react'
 import { clearWizardDraft, patchWizardDraft, readWizardDraft, type VisualQcWizardDraft } from '@/lib/visual-qc-session'
 import { Panel, WizardShell } from './wizard-ui'

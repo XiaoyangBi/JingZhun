@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, type ChangeEvent, type DragEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import type { VisualQcAsset, VisualQcExampleCase, VisualQcParseDraft, VisualQcPlatformType } from '@maidan/types'
+import type { VisualQcAsset, VisualQcExampleCase, VisualQcParseDraft, VisualQcPlatformType } from '@jingzhun/types'
 import { Film, ImageUp, Loader2, Sparkles, UploadCloud, Wand2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { getDefaultDraft, patchWizardDraft, readWizardDraft, type VisualQcWizardDraft } from '@/lib/visual-qc-session'
@@ -113,6 +113,9 @@ export function StepUploadPage() {
   const [submitting, setSubmitting] = useState(false)
   const [parsing, setParsing] = useState(false)
   const [savingExample, setSavingExample] = useState(false)
+  const [renamingExample, setRenamingExample] = useState(false)
+  const [updatingExample, setUpdatingExample] = useState(false)
+  const [deletingExample, setDeletingExample] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [parseObservation, setParseObservation] = useState<string | null>(null)
   const [selectedExampleId, setSelectedExampleId] = useState<string | null>(null)
@@ -129,6 +132,10 @@ export function StepUploadPage() {
 
   const highlightText = useMemo(() => draft.highlights.join('\n'), [draft.highlights])
   const combinedExamples = useMemo(() => [...savedExamples, ...EXAMPLE_CASES], [savedExamples])
+  const selectedSavedExample = useMemo(
+    () => savedExamples.find((item) => item.id === selectedExampleId) ?? null,
+    [savedExamples, selectedExampleId],
+  )
 
   useEffect(() => {
     if (selectedExampleId || !draft.title) return
@@ -265,6 +272,38 @@ export function StepUploadPage() {
     return json.example as VisualQcExampleCase
   }
 
+  async function requestUpdateExample(
+    exampleId: string,
+    payload: Partial<{
+      title: string
+      category: string
+      highlights: string[]
+      audience: string
+      platform: VisualQcPlatformType
+      priceBand: string
+      notes: string
+      imageHint: string
+      asset: VisualQcAsset
+    }>,
+  ): Promise<VisualQcExampleCase> {
+    const res = await fetch(`/api/visual-qc/examples/${encodeURIComponent(exampleId)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+    const json = await res.json()
+    if (!res.ok) throw new Error(json.error ?? '更新案例失败')
+    return json.example as VisualQcExampleCase
+  }
+
+  async function requestDeleteExample(exampleId: string) {
+    const res = await fetch(`/api/visual-qc/examples/${encodeURIComponent(exampleId)}`, {
+      method: 'DELETE',
+    })
+    const json = await res.json()
+    if (!res.ok) throw new Error(json.error ?? '删除案例失败')
+  }
+
   async function applyExample(example: VisualQcExampleCase) {
     const nextDraft: VisualQcWizardDraft = {
       ...draft,
@@ -331,6 +370,79 @@ export function StepUploadPage() {
       setError(err instanceof Error ? err.message : '保存案例失败')
     } finally {
       setSavingExample(false)
+    }
+  }
+
+  async function handleRenameExample() {
+    if (!selectedSavedExample) return
+    if (!draft.title.trim()) {
+      setError('请先填写当前标题，再重命名案例')
+      return
+    }
+
+    setRenamingExample(true)
+    setError(null)
+    try {
+      const example = await requestUpdateExample(selectedSavedExample.id, {
+        title: draft.title,
+        imageHint: parseObservation ?? draft.title,
+      })
+      setSavedExamples((current) => current.map((item) => (item.id === example.id ? example : item)))
+      setSelectedExampleId(example.id)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '重命名案例失败')
+    } finally {
+      setRenamingExample(false)
+    }
+  }
+
+  async function handleOverwriteExample() {
+    if (!selectedSavedExample) return
+    if (!draft.title.trim() || !draft.category.trim() || draft.highlights.length === 0) {
+      setError('请先补全标题、类目和核心卖点，再覆盖案例')
+      return
+    }
+
+    setUpdatingExample(true)
+    setError(null)
+    try {
+      const asset = await ensureUploadedAsset()
+      const example = await requestUpdateExample(selectedSavedExample.id, {
+        title: draft.title,
+        category: draft.category,
+        highlights: draft.highlights,
+        audience: draft.audience ?? '',
+        platform: draft.platform,
+        priceBand: draft.priceBand ?? '',
+        notes: draft.notes ?? '',
+        imageHint: parseObservation ?? draft.title,
+        asset,
+      })
+      setSavedExamples((current) => current.map((item) => (item.id === example.id ? example : item)))
+      setSelectedExampleId(example.id)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '覆盖案例失败')
+    } finally {
+      setUpdatingExample(false)
+    }
+  }
+
+  async function handleDeleteExample() {
+    if (!selectedSavedExample) return
+
+    const confirmed = window.confirm(`确认删除案例「${selectedSavedExample.name}」吗？`)
+    if (!confirmed) return
+
+    setDeletingExample(true)
+    setError(null)
+    try {
+      await requestDeleteExample(selectedSavedExample.id)
+      setSavedExamples((current) => current.filter((item) => item.id !== selectedSavedExample.id))
+      setSelectedExampleId(null)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '删除案例失败')
+    } finally {
+      setDeletingExample(false)
     }
   }
 
@@ -618,6 +730,48 @@ export function StepUploadPage() {
               <div>平台：{PLATFORM_OPTIONS.find((item) => item.value === draft.platform)?.label}</div>
             </div>
           </Panel>
+
+          {selectedSavedExample ? (
+            <Panel className="space-y-3">
+              <div className="text-sm font-medium text-white">案例编辑器</div>
+              <p className="text-xs leading-6 text-slate-400">
+                当前表单就是编辑区。你可以先在左侧改标题、类目、卖点，再对这个已保存案例执行重命名、覆盖更新或删除。
+              </p>
+              <div className="rounded-[18px] border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-300">
+                <div>已选案例：{selectedSavedExample.name}</div>
+                <div className="mt-1 text-xs text-slate-400">保存时间：{selectedSavedExample.updatedAt || selectedSavedExample.createdAt || '未知'}</div>
+              </div>
+              <div className="grid gap-2">
+                <button
+                  type="button"
+                  onClick={handleRenameExample}
+                  disabled={renamingExample || updatingExample || deletingExample}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm text-white transition hover:border-white/20 hover:bg-white/[0.08] disabled:opacity-50"
+                >
+                  {renamingExample ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                  重命名为当前标题
+                </button>
+                <button
+                  type="button"
+                  onClick={handleOverwriteExample}
+                  disabled={renamingExample || updatingExample || deletingExample}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2.5 text-sm text-cyan-50 transition hover:border-cyan-300/40 hover:bg-cyan-300/15 disabled:opacity-50"
+                >
+                  {updatingExample ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                  覆盖当前案例
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDeleteExample}
+                  disabled={renamingExample || updatingExample || deletingExample}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-rose-400/20 bg-rose-500/10 px-4 py-2.5 text-sm text-rose-100 transition hover:border-rose-400/35 hover:bg-rose-500/15 disabled:opacity-50"
+                >
+                  {deletingExample ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                  删除该案例
+                </button>
+              </div>
+            </Panel>
+          ) : null}
 
           <Panel className="space-y-3">
             <div className="flex items-center gap-2 text-sm font-medium text-white">

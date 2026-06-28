@@ -1,5 +1,5 @@
 {
-  "name": "@maidan/visual-qc",
+  "name": "@jingzhun/visual-qc",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@maidan/types": "workspace:*",
+    "@jingzhun/types": "workspace:*",
     "@supabase/ssr": "^0.10.3",
     "@supabase/supabase-js": "^2.46.0",
     "clsx": "^2.1.1",
