@@ -1,3 +1,4 @@
+# JingZhun workspace packages
 packages:
   - 'apps/*'
   - 'packages/*'
